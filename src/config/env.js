@@ -10,7 +10,9 @@ export const env = {
   jwtSecret:
     process.env.JWT_SECRET || "resortia-dev-secret-change-in-production",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
-  corsOrigin: process.env.CORS_ORIGIN || "http://localhost:3000",
+  corsOrigin:
+    process.env.CORS_ORIGIN ||
+    "http://localhost:3000,https://resort-admin-dashboard-frontend.vercel.app",
   publicBaseUrl: (
     process.env.PUBLIC_BASE_URL ||
     process.env.RENDER_EXTERNAL_URL ||

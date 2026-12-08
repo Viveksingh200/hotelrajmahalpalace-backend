@@ -14,19 +14,22 @@ export function createApp(options = {}) {
   app.set("trust proxy", 1);
   app.use(helmet());
 
+  const normalizeOrigin = (value) => String(value || "").trim().replace(/\/+$/, "");
+
   const allowedOrigins = String(env.corsOrigin || "")
     .split(",")
-    .map((origin) => origin.trim())
+    .map(normalizeOrigin)
     .filter(Boolean);
 
   app.use(
     cors({
       origin(origin, callback) {
+        const normalizedOrigin = normalizeOrigin(origin);
         if (
-          !origin ||
+          !normalizedOrigin ||
           allowedOrigins.length === 0 ||
           allowedOrigins.includes("*") ||
-          allowedOrigins.includes(origin)
+          allowedOrigins.includes(normalizedOrigin)
         ) {
           return callback(null, true);
         }

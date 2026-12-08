@@ -20,6 +20,17 @@ describe("Health, Auth & Dashboard APIs", () => {
     assert.equal(res.body.data.status, "healthy");
   });
 
+  it("allows CORS requests from the deployed Vercel frontend origin", async () => {
+    const vercelOrigin = "https://resort-admin-dashboard-frontend.vercel.app";
+    const res = await ctx
+      .request()
+      .get("/api/health")
+      .set("Origin", vercelOrigin);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers["access-control-allow-origin"], vercelOrigin);
+    assert.equal(res.headers["access-control-allow-credentials"], "true");
+  });
+
   it("returns 404 JSON for unknown routes", async () => {
     const res = await ctx.request().get("/api/nonexistent-endpoint");
     assert.equal(res.status, 404);
